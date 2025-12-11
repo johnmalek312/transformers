@@ -947,6 +947,9 @@ class Glm4vMoeVisionModel(Glm4vMoePreTrainedModel):
         self.gradient_checkpointing = False
         self.post_init()
 
+    def get_input_embeddings(self):
+        return self.patch_embed
+
     def rot_pos_emb(self, grid_thw):
         pos_ids = []
         for t, h, w in grid_thw:
